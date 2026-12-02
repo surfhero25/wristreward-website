@@ -1,0 +1,12 @@
+{
+  "name": "wristreward-waitlist",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-02",
+  "workers_dev": false,
+  "kv_namespaces": [
+    {
+      "binding": "WAITLIST_EMAILS",
+      "id": "00000000000000000000000000000000"
+    }
+  ]
+}

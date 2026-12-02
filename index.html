@@ -42,8 +42,8 @@
                         <span class="stat-label">USPTO #63/952,428</span>
                     </div>
                     <div class="stat">
-                        <span class="stat-number">Privacy First</span>
-                        <span class="stat-label">Anonymized biometrics</span>
+                        <span class="stat-number">Opt In</span>
+                        <span class="stat-label">You control your data</span>
                     </div>
                     <div class="stat">
                         <span class="stat-number">Coming Soon</span>
@@ -128,7 +128,7 @@
                         </li>
                         <li>
                             <span class="check">&#10003;</span>
-                            <span><strong>Privacy first</strong> - Biometric data will be anonymized and never sold</span>
+                            <span><strong>Your choice</strong> - Opt in before biometric ad-reaction data is used; opt out or request deletion at any time</span>
                         </li>
                         <li>
                             <span class="check">&#10003;</span>
@@ -170,7 +170,7 @@
     <!-- For Partners Section -->
     <section id="for-partners" class="for-partners">
         <div class="container">
-            <h2>For Advertisers & Partners</h2>
+            <h2>For Advertisers &amp; Partners</h2>
             <p class="section-subtitle">Our vision: Know if humans are actually watching your ads</p>
 
             <div class="partner-grid">
@@ -188,7 +188,7 @@
                 </div>
                 <div class="partner-card">
                     <h3>Privacy by Design</h3>
-                    <p>All data will be anonymized and aggregated. No personal information exposed to partners.</p>
+                    <p>With wearer consent, partners receive anonymized, aggregated ad-reaction insights. We do not present those insights as a person&apos;s identity.</p>
                 </div>
             </div>
 
@@ -217,8 +217,8 @@
                     </div>
                     <div class="badge">
                         <span class="badge-icon">&#128274;</span>
-                        <span>Privacy First</span>
-                        <span class="badge-detail">Anonymized biometric data</span>
+                        <span>Consent First</span>
+                        <span class="badge-detail">Opt in, opt out, or request deletion</span>
                     </div>
                     <div class="badge">
                         <span class="badge-icon">&#127758;</span>
@@ -233,17 +233,24 @@
     <!-- Waitlist Section -->
     <section id="waitlist" class="waitlist">
         <div class="container">
-            <h2>Join the Waitlist</h2>
+            <h2 id="waitlist-heading">Join the Waitlist</h2>
             <p class="section-subtitle">Be the first to know when WristReward launches</p>
 
-            <form class="waitlist-form" action="https://formsubmit.co/wristrewardband@gmail.com" method="POST">
-                <input type="hidden" name="_subject" value="New WristReward Waitlist Signup!">
-                <input type="hidden" name="_captcha" value="false">
-                <input type="hidden" name="_next" value="https://wristreward.com/#waitlist">
-                <input type="email" name="email" placeholder="Enter your email" required>
+            <form class="waitlist-form" id="waitlist-form" action="/api/waitlist" method="POST" aria-labelledby="waitlist-heading" novalidate>
+                <div class="waitlist-field">
+                    <label for="waitlist-email">Email address <span aria-hidden="true">*</span></label>
+                    <input id="waitlist-email" type="email" name="email" placeholder="Enter your email" autocomplete="email" autocorrect="off" spellcheck="false" enterkeyhint="done" required aria-invalid="false" aria-describedby="waitlist-email-help" data-error="waitlist-email-error">
+                    <span id="waitlist-email-help" class="visually-hidden">Enter an email address to receive launch updates.</span>
+                    <span id="waitlist-email-error" class="form-error">Enter a valid email address.</span>
+                </div>
+                <div class="honeypot" aria-hidden="true">
+                    <label for="waitlist-website">Leave this field empty</label>
+                    <input id="waitlist-website" type="text" name="website" tabindex="-1" autocomplete="off">
+                </div>
                 <button type="submit" class="btn btn-primary">Join Waitlist</button>
             </form>
-            <p class="form-note">No spam, ever. We'll only email you about launch updates.</p>
+            <p id="waitlist-status" class="form-status" role="status" aria-live="polite"></p>
+            <p class="form-note">Your email is for launch updates only. Joining the waitlist does not opt you into product data sharing; those choices are explained in our <a href="/privacy">Privacy page</a>.</p>
         </div>
     </section>
 
