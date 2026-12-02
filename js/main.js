@@ -35,7 +35,75 @@ document.addEventListener('DOMContentLoaded', function() {
         lastScroll = currentScroll;
     });
 
-    // Waitlist form is handled by Formsubmit.co - no JS needed
+    // Waitlist submission: the Worker endpoint is deliberately same-origin so it can be
+    // attached later without exposing a third-party form destination in the page.
+    const waitlistForm = document.getElementById('waitlist-form');
+    if (waitlistForm) {
+        const emailInput = document.getElementById('waitlist-email');
+        const submitButton = waitlistForm.querySelector('button[type="submit"]');
+        const status = document.getElementById('waitlist-status');
+        const emailError = document.getElementById('waitlist-email-error');
+        let emailTouched = false;
+
+        const setEmailError = (show) => {
+            emailInput.setAttribute('aria-invalid', String(show));
+            emailError.hidden = !show;
+        };
+
+        const validateEmail = () => {
+            const valid = emailInput.validity.valid;
+            setEmailError(!valid);
+            return valid;
+        };
+
+        emailError.hidden = true;
+
+        emailInput.addEventListener('blur', () => {
+            emailTouched = true;
+            validateEmail();
+        });
+
+        emailInput.addEventListener('input', () => {
+            if (emailTouched) validateEmail();
+        });
+
+        waitlistForm.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            emailTouched = true;
+            if (!validateEmail()) {
+                emailInput.focus();
+                return;
+            }
+
+            status.textContent = '';
+            submitButton.disabled = true;
+            submitButton.textContent = 'Joining…';
+
+            try {
+                const response = await fetch(waitlistForm.action, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                    body: JSON.stringify({
+                        email: emailInput.value,
+                        website: document.getElementById('waitlist-website').value
+                    })
+                });
+                const result = await response.json().catch(() => ({}));
+                if (!response.ok || !result.ok) {
+                    throw new Error(result.error || 'The waitlist is not available yet. Please try again later.');
+                }
+
+                waitlistForm.hidden = true;
+                status.classList.add('is-success');
+                status.textContent = 'Thanks — you’re on the WristReward waitlist.';
+            } catch (error) {
+                status.classList.remove('is-success');
+                status.textContent = error.message || 'We could not save your email. Please try again later.';
+                submitButton.disabled = false;
+                submitButton.textContent = 'Join Waitlist';
+            }
+        });
+    }
 
     // Animate elements on scroll
     const observerOptions = {

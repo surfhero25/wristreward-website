@@ -1,0 +1,16 @@
+{
+  "name": "wristreward-waitlist",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-02",
+  "workers_dev": false,
+  "kv_namespaces": [
+    {
+      "binding": "WAITLIST_EMAILS",
+      "id": "f0f3a7653b0b413d9edbaa7f6ce9d501"
+    }
+  ],
+  "routes": [
+    { "pattern": "wristreward.com/api/waitlist*", "zone_name": "wristreward.com" },
+    { "pattern": "www.wristreward.com/api/waitlist*", "zone_name": "wristreward.com" }
+  ]
+}
